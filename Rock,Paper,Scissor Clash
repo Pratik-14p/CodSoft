@@ -1,0 +1,198 @@
+import random
+import tkinter as tk
+from tkinter import messagebox
+
+choices = ["Rock", "Paper", "Scissors"]
+user_score = 0
+computer_score = 0
+
+
+def play(your_pick):
+    #Handles one round when the user clicks a button.
+    global user_score, computer_score
+    comp_pick = random.choice(choices)
+
+    user_label.config(text=f"Your Choice: {your_pick}")
+    comp_label.config(text=f"Computer Choice: {comp_pick}")
+
+    if your_pick == comp_pick:
+        result = "It's a tie!"
+    elif (
+            (your_pick == "Rock" and comp_pick == "Scissors") or
+            (your_pick == "Paper" and comp_pick == "Rock") or
+            (your_pick == "Scissors" and comp_pick == "Paper")
+    ):
+        result = "You win this round!"
+        user_score += 1
+    else:
+        result = "Computer wins this round!"
+        computer_score += 1
+
+    result_label.config(text=result)
+    score_label.config(
+        text=f"Your Score: {user_score} | Computer Score: {computer_score}"
+    )
+
+
+def play_again():
+    #Asks if the user wants another round.
+    answer = messagebox.askyesno(
+        "Play Again?", "Ready for another round? (Scores stay the same)"
+    )
+    if answer:
+        user_label.config(text="Your Choice: -")
+        comp_label.config(text="Computer Choice: -")
+        result_label.config(text="Choose Rock, Paper, or Scissors")
+    else:
+        root.destroy()
+
+
+def reset_scores():
+   #Resets scores to zero and clears displays.
+    global user_score, computer_score
+    user_score = 0
+    computer_score = 0
+    score_label.config(
+        text=f"Your Score: {user_score} | Computer Score: {computer_score}"
+    )
+    user_label.config(text="Your Choice: -")
+    comp_label.config(text="Computer Choice: -")
+    result_label.config(text="Choose Rock, Paper, or Scissors")
+
+
+root = tk.Tk()
+root.title("RPS Clash")
+root.geometry("620x520")
+root.resizable(False, False)
+root.configure(bg="lightgreen")
+
+heading = tk.Label(
+    root,
+    text="RPS Clash",
+    font=("Arial", 26, "bold"),
+    bg="lightgreen",
+    fg="darkslateblue"
+)
+heading.pack(pady=18)
+
+intro = tk.Label(
+    root,
+    text="Pick one to start a new round",
+    font=("Arial", 14),
+    bg="lightgreen"
+)
+intro.pack(pady=5)
+
+btn_frame = tk.Frame(root, bg="lightgreen")
+btn_frame.pack(pady=20)
+
+rock_btn = tk.Button(
+    btn_frame,
+    text="🪨 Rock",
+    font=("Arial", 14, "bold"),
+    width=13,
+    bg="dodgerblue",
+    command=lambda: play("Rock")
+)
+rock_btn.grid(row=0, column=0, padx=12)
+
+paper_btn = tk.Button(
+    btn_frame,
+    text="📄 Paper",
+    font=("Arial", 14, "bold"),
+    width=13,
+    bg="mediumseagreen",
+    command=lambda: play("Paper")
+)
+paper_btn.grid(row=0, column=1, padx=12)
+
+scissors_btn = tk.Button(
+    btn_frame,
+    text="✂ Scissors",
+    font=("Arial", 14, "bold"),
+    width=13,
+    bg="goldenrod",
+    command=lambda: play("Scissors")
+)
+scissors_btn.grid(row=0, column=2, padx=12)
+
+user_label = tk.Label(
+    root,
+    text="Your Choice: -",
+    font=("Arial", 15),
+    bg="lightgreen"
+)
+user_label.pack(pady=6)
+
+comp_label = tk.Label(
+    root,
+    text="Computer Choice: -",
+    font=("Arial", 15),
+    bg="lightgreen"
+)
+comp_label.pack(pady=6)
+
+result_label = tk.Label(
+    root,
+    text="Choose Rock, Paper, or Scissors",
+    font=("Arial", 19, "bold"),
+    fg="dodgerblue",
+    bg="lightgreen"
+)
+result_label.pack(pady=22)
+
+score_label = tk.Label(
+    root,
+    text="Your Score: 0 | Computer Score: 0",
+    font=("Arial", 16, "bold"),
+    fg="seagreen",
+    bg="lightgreen"
+)
+score_label.pack(pady=8)
+
+bottom = tk.Frame(root, bg="lightgreen")
+bottom.pack(pady=18)
+
+again_btn = tk.Button(
+    bottom,
+    text="Play Again",
+    font=("Arial", 13, "bold"),
+    width=16,
+    bg="dodgerblue",
+    fg="white",
+    command=play_again
+)
+again_btn.grid(row=0, column=0, padx=14)
+
+reset_btn = tk.Button(
+    bottom,
+    text="Reset Scores",
+    font=("Arial", 13, "bold"),
+    width=16,
+    bg="seagreen",
+    fg="white",
+    command=reset_scores
+)
+reset_btn.grid(row=0, column=1, padx=14)
+
+exit_btn = tk.Button(
+    bottom,
+    text="Exit",
+    font=("Arial", 13, "bold"),
+    width=16,
+    bg="indianred",
+    fg="white",
+    command=root.destroy
+)
+exit_btn.grid(row=0, column=2, padx=14)
+
+footer = tk.Label(
+    root,
+    text="Have fun! 🎮",
+    font=("Arial", 12, "italic"),
+    bg="lightgreen",
+    fg="slategrey"
+)
+footer.pack(side="bottom", pady=12)
+
+root.mainloop()
